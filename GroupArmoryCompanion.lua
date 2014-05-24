@@ -1,8 +1,12 @@
 local SEPARATOR = "_"
 local REALMLIST = GetCVar("realmList")
-local REGION = strsplit(".",REALMLIST)
+local REGION = strsplit(".", REALMLIST)
 local MAX_CHARACTERS_PER_SIDE = 20
 local inBattleground
+
+-- Binding Variables
+BINDING_HEADER_GROUPARMORY_BINDINGS_HEADER = "Grouparmory Companion";
+BINDING_NAME_GROUPARMORY_SHOWURL = "Show Grouparmory URL";
 
 ---------------------------------------
 local function slugify(server)
@@ -36,7 +40,10 @@ local function slugify(server)
 		server = server:gsub("%d+", "-" .. server:match("%d+"))
 	end
 
-	-- TODO: Handle "Altar of Storms"
+	-- Handle Special Cases
+	if server == "Altarof-Storms" then
+		server = "Altar-of-Storms"
+	end
 
 	return server
 end
@@ -56,17 +63,9 @@ local function ShowPopup(url)
 
 	StaticPopupDialogs["POPUP_GROUPARMORY_URL"] = {
 		text = "Grouparmory\n\nCopy this URL and paste it into your web browser",
-		button1 = "Chat",
-		button2 = "Dismiss",
-		--button3 = "Maybe",
+		button1 = "OK",
 		OnShow = function(self, data)
 			self.editBox:SetText(url);
-		end,
-		OnAccept = function()
-			print("Accept");
-		end,
-		OnCancel = function()
-			print("Dismiss");
 		end,
 		timeout = 0,
 		whileDead = true,
@@ -88,9 +87,6 @@ local function BuildListRaid()
 		local player = {
 			["name"] = name,
 			["server"] = server,
-			["class"] = class,
-			["classToken"] = classToken,
-			["role"] = role,
 		}
 		tinsert(players, player)
 	end
@@ -155,16 +151,9 @@ local function BuildListBG()
 			["name"] = name,
 			["server"] = server,
 			["faction"] = faction,
-			["class"] = class,
-			["classToken"] = classToken,
-			["spec"] = talentSpec,
-			["role"] = roles[classes[talentSpec]][talentSpec],
 		}
 		tinsert(players, player)
 	end
-
-	-- Sort by class then spec then name
-	-- sort(players, function(a, b) return a.class == b.class and ( a.spec == b.spec and a.name < b.name or a.spec < b.spec ) or a.class < b.class end)
 
 	local n = #players
 	return players, n
@@ -210,12 +199,11 @@ local function DisplaySummaryBG()
 end
 
 ---------------------------------------
-SLASH_GA1, SLASH_GA2 = "/grouparmory", "/ga"
-SlashCmdList.GA = function(msg)
----------------------------------------
+local function showURL()
+	---------------------------------------
 
 	if GetNumGroupMembers() == 0 then
-		print("Grouparmory | You need to be in a party or raid");
+		print("Grouparmory Companion | You need to be in a party or raid");
 	elseif inBattleground then
 		DisplaySummaryBG()
 	else
@@ -225,8 +213,15 @@ SlashCmdList.GA = function(msg)
 	return
 end
 
-local events = {}
+---------------------------------------
+SLASH_GA1, SLASH_GA2 = "/grouparmory", "/ga"
+SlashCmdList.GA = function(msg)
+---------------------------------------
 
+	showURL();
+end
+
+local events = {}
 ---------------------------------------
 function events:PLAYER_ENTERING_WORLD()
 	---------------------------------------
@@ -240,7 +235,6 @@ function events:PLAYER_ENTERING_BATTLEGROUND()
 end
 
 local frame = CreateFrame("frame")
-
 ---------------------------------------
 frame:SetScript("OnEvent", function(self, event, ...)
 ---------------------------------------
@@ -248,4 +242,10 @@ frame:SetScript("OnEvent", function(self, event, ...)
 end)
 for k in pairs(events) do
 	frame:RegisterEvent(k)
+end
+
+---------------------------------------
+function GROUPARMORY_SHOWURL_BINDING_FUNCTION()
+	---------------------------------------
+	showURL();
 end

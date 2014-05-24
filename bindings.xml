@@ -1,0 +1,5 @@
+<Bindings>
+    <Binding name="GROUPARMORY_SHOWURL" header="GROUPARMORY_BINDINGS_HEADER">
+        GROUPARMORY_SHOWURL_BINDING_FUNCTION();
+    </Binding>
+</Bindings>
