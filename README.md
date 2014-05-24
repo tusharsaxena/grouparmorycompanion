@@ -11,7 +11,7 @@ Grouparmory ?!?
 
 ![www.grouparmory.com][1]
 
-Grouparmory.com is a website created by yours truly which provides an "at-a-glance" overview of your/opposing raid.
+Grouparmory.com is a website created by yours truly which provides an "at-a-glance" overview of your/opposing raid. It's still under heavy development, so expect to see many changes shortly, but it is (almost) fully functional.
 
 Click [here](http://www.grouparmory.com/view?left=us_tichondrius_venruki&right=us_tichondrius_cdewqt&ref=wowace) to play around with Grouparmory - it's fairly interactive, so make sure to move your mouse around and click on stuff!
 
@@ -24,7 +24,7 @@ The addon can be activated via :
 
 ![Command Line][2]
 
-(ii) Via a __keybind__ which you can set in the default keybinding menu (Grouparmory Companion -> Show Grouparmory URL)
+(ii) A __keybind__ which you can set in the default keybinding menu (Grouparmory Companion -> Show Grouparmory URL)
 
 ![Keybind][3]
 
