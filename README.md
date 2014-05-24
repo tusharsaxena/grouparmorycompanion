@@ -43,6 +43,11 @@ Credits
 
 Coming Soon™
 
+Changelog
+=========
+
+* **1.0.0** : Initial Release. Yay!
+
 [1]: http://www.wowace.com/media/images/74/351/grouparmorycompanion.website.jpg
 [2]: http://www.wowace.com/media/images/74/354/grouparmorycompanion.commandline.jpg
 [3]: http://www.wowace.com/media/images/74/353/grouparmorycompanion.keybinding.jpg

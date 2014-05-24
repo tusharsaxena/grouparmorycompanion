@@ -1,7 +1,7 @@
-## Interface: 50200
+## Interface: 50400
 ## Title: Grouparmory Companion
 ## Notes: "At-a-glance" armory overview of your/opposing raid
-## Version: 0.0.1
+## Version: 1.0.1
 ## Author: add1kted2ka0s
 
 locale.lua
