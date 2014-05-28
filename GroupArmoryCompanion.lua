@@ -1,7 +1,7 @@
 local SEPARATOR = "_"
 local REALMLIST = GetCVar("realmList")
 local REGION = strsplit(".", REALMLIST)
-local MAX_CHARACTERS_PER_SIDE = 20
+local MAX_CHARACTERS_PER_SIDE = 40
 local inBattleground
 
 -- Binding Variables
@@ -15,6 +15,9 @@ local function slugify(server)
 	if string.len(server) == 0 then
 		server = GetRealmName();
 	end
+
+	--print("- - - - - - - - - -");
+	--print("[1] " .. server);
 
 	local new_server = "";
 	for i = 1, server:len() do
@@ -30,9 +33,13 @@ local function slugify(server)
 		end
 	end
 	server = new_server
+	--print("[2] " .. server);
 
 	server = server:gsub("'", "");
+	--print("[3] " .. server);
+
 	server = server:gsub(" ", "-");
+	--print("[4] " .. server);
 
 	-- Handle Area52
 	match = server:match("%d+")
@@ -40,10 +47,14 @@ local function slugify(server)
 		server = server:gsub("%d+", "-" .. server:match("%d+"))
 	end
 
+	--print("[5] " .. server);
+
 	-- Handle Special Cases
 	if server == "Altarof-Storms" then
 		server = "Altar-of-Storms"
 	end
+
+	--print("[6] " .. server);
 
 	return server
 end

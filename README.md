@@ -28,6 +28,10 @@ The addon can be activated via :
 
 ![Keybind][3]
 
+You get a URL in a popup window which you can then copy-paste into your browser
+
+![Popup][4]
+
 Localization
 ============
 
@@ -51,3 +55,4 @@ Changelog
 [1]: http://www.wowace.com/media/images/74/351/grouparmorycompanion.website.jpg
 [2]: http://www.wowace.com/media/images/74/354/grouparmorycompanion.commandline.jpg
 [3]: http://www.wowace.com/media/images/74/353/grouparmorycompanion.keybinding.jpg
+[4]: http://www.wowace.com/media/images/74/352/grouparmorycompanion.addon.jpg
