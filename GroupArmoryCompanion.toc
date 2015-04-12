@@ -1,4 +1,4 @@
-## Interface: 50400
+## Interface: 60100
 ## Title: Grouparmory Companion
 ## Notes: "At-a-glance" armory overview of your/opposing raid
 ## Version: 1.0.1
